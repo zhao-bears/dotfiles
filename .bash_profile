@@ -46,3 +46,7 @@ source ~/.bash_aliases
 source ~/.bash_functions
 
 . "$HOME/.local/bin/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/zhao/.local/bin:$PATH"

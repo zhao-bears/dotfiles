@@ -16,12 +16,12 @@ alternate-normal-foreground: #F0F3F6;
 alternate-urgent-background: #131313;
 alternate-urgent-foreground: #F0F3F6;
 
-selected-active-background: #D8D6D3;
-selected-active-foreground: #F0F3F6;
-selected-normal-background: #D8D6D3;
-selected-normal-foreground: #F0F3F6;
-selected-urgent-background: #D8D6D3;
-selected-urgent-foreground: #F0F3F6;
+selected-active-background: #968F89;
+selected-active-foreground: #131313;
+selected-normal-background: #968F89;
+selected-normal-foreground: #131313;
+selected-urgent-background: #736F6C;
+selected-urgent-foreground: #131313;
 
 background-color: #131313;
 background: rgba(0,0,0,0.7);

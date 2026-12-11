@@ -4,9 +4,6 @@
 -- Here is the formatting config
 local null_ls = require("null-ls")
 
--- Increase timeout for null-ls
-vim.lsp.buf.format({ timeout_ms = 2000 })
-
 local has_eslint = function(utils)
   -- root_has_file accepts multiple files now
   return utils.root_has_file({
@@ -53,12 +50,7 @@ local lssources = {
   require("none-ls-shellcheck.code_actions"),
 }
 
--- Format files on save
+-- format-on-save is handled by conform.nvim (lsp_format = "fallback")
 null_ls.setup({
   sources = lssources,
-  on_attach = function(client)
-    if client.server_capabilities.documentFormattingProvider then
-      vim.cmd("autocmd BufWritePre <buffer> lua vim.lsp.buf.format()")
-    end
-  end,
 })

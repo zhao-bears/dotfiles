@@ -66,7 +66,7 @@ return {
   },
   {
     'nvim-telescope/telescope.nvim',
-    tag = 'v0.2.0',
+    version = '*',
     dependencies = { 'nvim-lua/plenary.nvim' },
     config = function()
       require("zhao.config.telescope")

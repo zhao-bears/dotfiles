@@ -12,8 +12,10 @@ vim.o.termguicolors  = true                    -- termguicolors
 vim.o.spell          = true                    -- spell check for comments
 vim.o.expandtab      = true                    -- use spaces instead of tabs
 vim.o.list           = true                    -- show whitespaces
--- todo fix this as default ftplugin overrides :verbose set formatoptions
-vim.opt.formatoptions:remove { "c", "r", "o" } -- don't auto-wrap comments
+-- don't auto-wrap/continue comments (ftplugins reset this, so reapply per buffer)
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function() vim.opt_local.formatoptions:remove { "c", "r", "o" } end,
+})
 -- vim.o.cmdheight = 0 -- cmdheight
 -- vim.o.laststatus = 0 -- laststatus
 -- vim.o.autochdir = true
@@ -35,7 +37,7 @@ vim.cmd("set backspace=indent,eol,start")
 -- :noh to clear search highlighting
 
 vim.cmd([[
-au TextYankPost * silent! lua vim.highlight.on_yank {higroup="IncSearch", timeout=300}
+au TextYankPost * silent! lua vim.hl.on_yank {higroup="IncSearch", timeout=300}
 ]])
 
 -- Customizing how diagnostics are displayed
@@ -78,5 +80,4 @@ end, {
 })
 
 
--- todo: set diffopt to horizontal
-vim.opt.diffopt.horizontal = true
+vim.opt.diffopt:append("horizontal")

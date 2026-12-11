@@ -67,7 +67,7 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim",
     },
-    tag = "release",
+    version = "*",
     config = function()
       require("zhao.config.gitsigns")
     end,
@@ -198,7 +198,7 @@ return {
         -- Customize or remove this keymap to your liking
         "<space>f",
         function()
-          require("conform").format({ async = true, lsp_fallback = true })
+          require("conform").format({ async = true, lsp_format = "fallback" })
         end,
         mode = "",
         desc = "Format buffer",
@@ -209,11 +209,15 @@ return {
       -- Define your formatters
       formatters_by_ft = {
         lua = { "stylua" },
-        python = { "isort", "black" },
-        javascript = { { "prettierd", "prettier" } },
+        python = { "ruff_organize_imports", "ruff_format" }, -- black-compatible; ~/.local/bin/black is broken
+        javascript = { "prettierd", "prettier", stop_after_first = true },
       },
       -- Set up format-on-save
-      format_on_save = { timeout_ms = 500, lsp_fallback = true },
+      format_on_save = function(bufnr)
+        -- respect :FormatDisable / :FormatDisable!
+        if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then return end
+        return { timeout_ms = 500, lsp_format = "fallback" }
+      end,
       -- Customize formatters
       formatters = {
         shfmt = {
@@ -231,7 +235,7 @@ return {
     dependencies = {
       "neovim/nvim-lspconfig",
       "mfussenegger/nvim-dap", "mfussenegger/nvim-dap-python", --optional
-      { "nvim-telescope/telescope.nvim", branch = "0.1.x", dependencies = { "nvim-lua/plenary.nvim" } },
+      "nvim-telescope/telescope.nvim",
     },
     ft = "python",                     -- Load when opening Python files
     keys = {
@@ -246,7 +250,7 @@ return {
   {
     "lervag/vimtex",
     lazy = false,  -- we don't want to lazy load VimTeX
-    tag = "v2.15", -- uncomment to pin to a specific release
+    version = "*", -- latest release
     init = function()
       -- VimTeX configuration goes here, e.g.
       vim.g.vimtex_view_method = "zathura"

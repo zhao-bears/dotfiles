@@ -1,4 +1,5 @@
-local ignored_filetypes = { 'NvimTree', 'lazygit', 'toggleterm', 'lspinfo' }
+-- tex: VimTeX provides its own (better) syntax highlighting
+local ignored_filetypes = { 'NvimTree', 'lazygit', 'toggleterm', 'lspinfo', 'tex' }
 
 require 'nvim-treesitter'.setup {
   -- Directory to install parsers and queries to (prepended to `runtimepath` to have priority)
@@ -18,13 +19,11 @@ require 'nvim-treesitter'.install {
   "java",
   "javascript",
   "json",
-  "jsonc",
   "latex",
   "lua",
   "markdown",
   -- "php",
   "python",
-  "rust",
   "regex",
   "rust",
   "scss",
@@ -34,15 +33,16 @@ require 'nvim-treesitter'.install {
   "yaml",
 }
 
+-- start treesitter for any buffer whose language has an installed parser
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { '<filetype>' },
-  callback = function() vim.treesitter.start() end,
+  callback = function(args)
+    if vim.tbl_contains(ignored_filetypes, args.match) then return end
+    if not pcall(vim.treesitter.start, args.buf) then return end
+    vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    vim.wo[0][0].foldmethod = 'expr'
+    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  end,
 })
-
-vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-vim.wo[0][0].foldmethod = 'expr'
-
-vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 --
 -- require("nvim-treesitter.configs").setup({
 --   ensure_installed = {
